@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Food Matcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Delius&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🍽️ Simple Food Matcher</h1>
+        <p>Find recipes using ingredients you already have. Less waste, more delicious meals!</p>
+    </header>
+
+    <main>
+        <section class="input-section">
+            <h2>What do you have?</h2>
+            <div class="ingredient-input">
+                <input type="text" id="ingredientInput" placeholder="e.g., chicken, tomatoes, pasta">
+                <button onclick="addIngredient()">Add Ingredient</button>
+            </div>
+            <div id="selectedIngredients" class="selected-ingredients-container">
+                <!-- Selected ingredients will appear here -->
+            </div>
+            <button class="generate-button" onclick="getRecipes()">Find Recipes!</button>
+        </section>
+
+        <section class="recipe-results">
+            <h2>Your Recipes</h2>
+            <div id="recipeCardsContainer" class="recipe-cards-container">
+                <!-- Recipe cards will be loaded here -->
+                <p id="noRecipesMessage">Select ingredients and click "Find Recipes!" to get started.</p>
+            </div>
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                Generating deliciousness...
+            </div>
+        </section>
+
+        <!-- Recipe Details Modal -->
+      <div id="recipeModal" class="modal">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeModal()">&times;</span>
+          <h3 id="modalTitle"></h3>
+          <p><strong>Ingredients:</strong> <span id="modalIngredients"></span></p>
+          <p><strong>Instructions:</strong></p>
+          <p id="modalInstructions"></p>
+        </div>
+    </div>
+
+    </main>
+
+    <footer>
+        <p>Aligns with SDG 2 – Zero Hunger: Reducing waste, improving nutrition.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
