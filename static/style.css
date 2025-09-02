@@ -1,0 +1,269 @@
+body {
+    font-family: 'font-family: "Josefin Sans", sans-serif';
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #4CAF50; /* Green theme for SDG 2 */
+    color: white;
+    padding: 1.5em 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+header p {
+    margin-top: 0.5em;
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+main {
+    max-width: 1000px;
+    margin: 2em auto;
+    padding: 1em;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+.input-section, .recipe-results {
+    margin-bottom: 2em;
+    padding: 1.5em;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+h2 {
+    color: #333;
+    border-bottom: 2px solid #4CAF50;
+    padding-bottom: 0.5em;
+    margin-top: 0;
+    margin-bottom: 1.5em;
+}
+
+.ingredient-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1em;
+}
+
+#ingredientInput {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.generate-button {
+    width: 100%;
+    margin-top: 1.5em;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    background-color: #2196F3; 
+}
+
+.generate-button:hover {
+    background-color: #0b7dda;
+}
+
+
+.selected-ingredients-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 40px;
+    margin-top: 1em;
+    padding: 8px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.ingredient-tag {
+    background-color: #e0e0e0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9em;
+}
+
+.ingredient-tag span {
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+}
+
+.ingredient-tag span:hover {
+    color: #c0392b;
+}
+
+.recipe-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 1.5em;
+}
+
+.recipe-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 1.2em;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer; /* Indicating that it's clickable */
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    border-color: #4CAF50; 
+}
+
+.recipe-card h3 {
+    color: #4CAF50;
+    margin-top: 0;
+    margin-bottom: 0.8em;
+    font-size: 1.4em;
+}
+
+.recipe-card p {
+    font-size: 0.95em;
+    margin-bottom: 0.5em;
+}
+
+.recipe-card strong {
+    color: #555;
+}
+
+.recipe-card ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+}
+
+.recipe-card li {
+    margin-bottom: 0.3em;
+}
+
+.loading-indicator {
+    text-align: center;
+    padding: 2em;
+    font-size: 1.2em;
+    color: #666;
+}
+
+#noRecipesMessage {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+    padding: 2em;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5em 0;
+    margin-top: 2em;
+    background-color: #333;
+    color: white;
+    font-size: 0.9em;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.6); 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 2em;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.close-btn {
+    float: right;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #888;
+}
+
+.close-btn:hover {
+    color: #c0392b;
+}
+
+
+
+
+
+.instructions-preview {
+    font-style: italic;
+    color: #777;
+    margin-top: 0.5em;
+    text-align: center;
+    padding: 0.5em;
+    border-top: 1px dashed #eee;
+    padding-top: 1em;
+}
+
+.instructions-full {
+    margin-top: 1em;
+    padding-top: 1em;
+    border-top: 1px solid #eee;
+}
+
+.instructions-full h4 {
+    margin-top: 0;
+    color: #555;
+    margin-bottom: 0.5em;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+
+
